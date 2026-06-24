@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТеплоВиК — Теплопотери</title>
+  <!-- Inline SVG favicon — prevents browser 404 for /favicon.ico -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a2a3a'/><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='20' fill='%231e6fbf'>Т</text></svg>" />
+  <!-- Styles loaded via main.ts (Tabler + style.css) -->
+  <script type="module" crossorigin src="/teplovik-app/assets/index-CLGvyu7G.js"></script>
+  <link rel="stylesheet" crossorigin href="/teplovik-app/assets/index-Y6eyMRZk.css">
+</head>
+<body class="antialiased">
+  <div id="app">
+
+    <!-- ════════════════════════════════════════════════════
+         HEADER — shown only in workspace (editor) mode
+         (hidden when dashboard is active)
+    ════════════════════════════════════════════════════ -->
+    <header id="header" class="navbar navbar-expand-md">
+      <div class="container-xl">
+        <div id="header-brand" class="navbar-brand d-flex align-items-center gap-2">
+          <button id="btn-home" data-i18n="backToDashboard" hidden
+            class="btn btn-sm btn-outline-secondary me-2">← Дашборд</button>
+          <span id="app-title" class="fw-bold fs-4">ТеплоВиК</span>
+          <span id="app-subtitle" data-i18n="subtitle" class="text-muted small">Теплопотери</span>
+        </div>
+        <div class="navbar-nav ms-auto">
+          <nav aria-label="Language switcher" class="d-flex gap-1">
+            <button class="lang-btn btn btn-sm btn-outline-secondary" data-lang="uz" aria-pressed="true">Ўзбекча</button>
+            <button class="lang-btn btn btn-sm btn-outline-secondary" data-lang="ru" aria-pressed="false">Русский</button>
+            <button class="lang-btn btn btn-sm btn-outline-secondary" data-lang="en" aria-pressed="false">English</button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- ════════════════════════════════════════════════════
+         DASHBOARD — Tabler sidebar layout
+    ════════════════════════════════════════════════════ -->
+    <div id="dashboard" class="hidden tv-dashboard-wrap">
+
+      <!-- Tabler vertical navbar (sidebar) -->
+      <aside class="navbar navbar-vertical navbar-expand-lg tv-sidebar" id="tv-sidebar-nav">
+        <div class="container-fluid">
+
+          <!-- Brand -->
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#tv-sidebar-menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <h1 class="navbar-brand navbar-brand-autodark">
+            <span class="navbar-brand-image" style="width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;background:#1e6fbf;border-radius:6px;color:#fff;font-weight:800;font-size:16px;margin-right:8px">Т</span>
+            ТеплоВиК
+          </h1>
+
+          <!-- Collapsible nav menu -->
+          <div class="collapse navbar-collapse" id="tv-sidebar-menu">
+            <ul class="navbar-nav pt-lg-3">
+              <li class="nav-item">
+                <button class="nav-link tv-nav-btn tv-nav-active w-100 text-start" id="nav-btn-dashboard" data-i18n="navDashboard">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <rect x="3" y="3" width="7" height="7" rx="1"/>
+                      <rect x="14" y="3" width="7" height="7" rx="1"/>
+                      <rect x="3" y="14" width="7" height="7" rx="1"/>
+                      <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                  </span>
+                  <span class="nav-link-title" data-i18n="navDashboard">Дашборд</span>
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link tv-nav-btn w-100 text-start" id="nav-btn-objects" data-i18n="navObjects">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <polyline points="3 9 12 3 21 9"/>
+                      <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2 -2v-10"/>
+                      <line x1="9" y1="21" x2="9" y2="12"/>
+                      <line x1="15" y1="21" x2="15" y2="12"/>
+                    </svg>
+                  </span>
+                  <span class="nav-link-title" data-i18n="navObjects">Обйектлар</span>
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link tv-nav-btn w-100 text-start" id="nav-btn-constructions" data-i18n="navConstructions">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <rect x="3" y="3" width="18" height="18" rx="2"/>
+                      <line x1="9" y1="3" x2="9" y2="21"/>
+                    </svg>
+                  </span>
+                  <span class="nav-link-title" data-i18n="navConstructions">Конструкциялар</span>
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link tv-nav-btn w-100 text-start" data-i18n="navSettings">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </span>
+                  <span class="nav-link-title" data-i18n="navSettings">Созламалар</span>
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link tv-nav-btn w-100 text-start" data-i18n="navPlan">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <path d="M14 3v4a1 1 0 0 0 1 1h4"/>
+                      <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>
+                      <line x1="9" y1="9" x2="10" y2="9"/>
+                      <line x1="9" y1="13" x2="15" y2="13"/>
+                      <line x1="9" y1="17" x2="15" y2="17"/>
+                    </svg>
+                  </span>
+                  <span class="nav-link-title" data-i18n="navPlan">Режа</span>
+                </button>
+              </li>
+            </ul>
+
+            <!-- Language switcher in sidebar (bottom) -->
+            <div class="mt-auto px-3 pb-2">
+              <div class="small text-muted mb-1 text-uppercase fw-bold" style="font-size:10px;letter-spacing:.05em">Тил / Язык</div>
+              <nav id="lang-switcher" aria-label="Language switcher" class="d-flex gap-1 flex-wrap">
+                <button class="lang-btn btn btn-sm btn-outline-secondary" data-lang="uz" aria-pressed="true">Ўзб</button>
+                <button class="lang-btn btn btn-sm btn-outline-secondary" data-lang="ru" aria-pressed="false">Рус</button>
+                <button class="lang-btn btn btn-sm btn-outline-secondary" data-lang="en" aria-pressed="false">Eng</button>
+              </nav>
+            </div>
+
+            <!-- User profile at bottom of sidebar -->
+            <div class="navbar-nav mt-2 border-top pt-2">
+              <div class="nav-item px-3 py-2">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="avatar avatar-sm" style="background:#1e6fbf;color:#fff;font-weight:700">Ф</span>
+                  <div>
+                    <div class="fw-semibold small" id="dash-user-name"></div>
+                    <div class="text-muted" style="font-size:11px" data-i18n="planLabel" id="dash-usage"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- Main content area (right of sidebar) -->
+      <div class="tv-dash-content">
+
+        <!-- Top navbar strip (sana + build badge) -->
+        <div class="navbar navbar-expand-md d-none d-lg-flex tv-dash-topnav">
+          <div class="container-xl">
+            <div class="d-flex align-items-center gap-2 ms-auto">
+              <span class="text-muted small" id="tv-today-date"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Dashboard: buildings view ── -->
+        <main class="dash-main" id="dash-buildings-view">
+          <div class="container-xl py-3">
+
+            <!-- KPI stat cards row -->
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6 col-lg-4">
+                <div class="card card-sm">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <span class="bg-blue-lt p-2 rounded">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="icon text-blue" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <polyline points="3 9 12 3 21 9"/>
+                            <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2 -2v-10"/>
+                          </svg>
+                        </span>
+                      </div>
+                      <div class="col">
+                        <div class="font-weight-medium" data-i18n="kpiBuildings">Жами бино</div>
+                        <div class="text-muted">объектлар сони</div>
+                      </div>
+                      <div class="col-auto">
+                        <div class="h1 mb-0 fw-bold" id="kpi-buildings">—</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <div class="card card-sm">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <span class="bg-green-lt p-2 rounded">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="icon text-green" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                          </svg>
+                        </span>
+                      </div>
+                      <div class="col">
+                        <div class="font-weight-medium" data-i18n="kpiFloors">Жами қават</div>
+                        <div class="text-muted">барча биноларда</div>
+                      </div>
+                      <div class="col-auto">
+                        <div class="h1 mb-0 fw-bold" id="kpi-floors">—</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 col-lg-4">
+                <div class="card card-sm bg-blue text-white">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <span class="bg-white-lt p-2 rounded">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="icon text-white" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/>
+                            <path d="M12 9v4l3 3"/>
+                          </svg>
+                        </span>
+                      </div>
+                      <div class="col">
+                        <div class="font-weight-medium" data-i18n="kpiTotalQ">Жами Q (кВт)</div>
+                        <div class="text-white-50">барча иссиқлик йўқотиш</div>
+                      </div>
+                      <div class="col-auto">
+                        <div class="h1 mb-0 fw-bold" id="kpi-totalq">—</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Search + sort + new button -->
+            <div class="card mb-3">
+              <div class="card-body">
+                <div class="row g-2 align-items-center">
+                  <div class="col">
+                    <div class="input-icon">
+                      <span class="input-icon-addon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                          <circle cx="10" cy="10" r="7"/>
+                          <line x1="21" y1="21" x2="15" y2="15"/>
+                        </svg>
+                      </span>
+                      <input id="dash-search" type="text" class="form-control"
+                        data-i18n-placeholder="searchPlaceholder" placeholder="Қидириш…" />
+                    </div>
+                  </div>
+                  <div class="col-auto">
+                    <select id="dash-sort" class="form-select">
+                      <option value="updatedAt" data-i18n="sortBy">Сана</option>
+                      <option value="name">Ном</option>
+                      <option value="totalQ">кВт</option>
+                    </select>
+                  </div>
+                  <div class="col-auto">
+                    <button id="btn-new-object" class="btn btn-primary d-flex align-items-center gap-2" data-i18n="newBuilding">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                      </svg>
+                      Янги бино
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Buildings grid -->
+            <div id="building-grid" class="row g-3 tv-building-grid"></div>
+
+          </div>
+        </main>
+
+        <!-- ── Constructions library view ── -->
+        <main class="dash-main hidden" id="constructions-view">
+          <div class="container-xl py-3">
+
+            <!-- Tab switcher -->
+            <div class="card mb-3">
+              <div class="card-header">
+                <ul class="nav nav-tabs card-header-tabs lib-tabs">
+                  <li class="nav-item">
+                    <button id="tab-btn-materials" class="nav-link lib-tab lib-tab--active active" data-i18n="tabMaterials">Материаллар</button>
+                  </li>
+                  <li class="nav-item">
+                    <button id="tab-btn-constructions" class="nav-link lib-tab" data-i18n="tabConstructions">Конструкциялар</button>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- ══ MATERIALS TAB ══ -->
+              <div id="mat-tab-panel">
+                <div class="card-body border-bottom">
+                  <div class="row g-2 align-items-center mat-topbar">
+                    <div class="col mat-filters">
+                      <div class="input-icon">
+                        <span class="input-icon-addon">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <circle cx="10" cy="10" r="7"/>
+                            <line x1="21" y1="21" x2="15" y2="15"/>
+                          </svg>
+                        </span>
+                        <input id="mat-search" class="form-control mat-search-input" type="text"
+                          data-i18n-placeholder="matSearch" placeholder="Қидириш…" />
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <select id="mat-category-filter" class="form-select mat-cat-select">
+                        <option value="" data-i18n="matCategoryAll">Барча категориялар</option>
+                        <option value="beton"          data-i18n="matCatBeton">Бетон ва қоришмалар</option>
+                        <option value="gisht-tosh"     data-i18n="matCatGisht">Ғишт ва тош</option>
+                        <option value="yogoch-organik" data-i18n="matCatYogoch">Ёғоч ва органика</option>
+                        <option value="izolyatsiya"    data-i18n="matCatIzol">Иссиқлик изоляцияси</option>
+                        <option value="tom-gidro"      data-i18n="matCatTom">Том ва гидроизоляция</option>
+                        <option value="metall-shisha"  data-i18n="matCatMetall">Металл ва шиша</option>
+                      </select>
+                    </div>
+                    <div class="col-auto">
+                      <button id="btn-new-material" class="btn btn-primary dash-new-btn" data-i18n="matNew">+ Янги материал</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Material form -->
+                <div id="mat-form-wrap" class="mat-form card-body border-bottom hidden">
+                  <div class="mat-form-grid row g-3 mb-3">
+                    <div class="col-md-6 col-lg-4 mat-form-field">
+                      <label class="form-label mat-form-label" data-i18n="matFormName">Материал номи</label>
+                      <input id="mat-name-input" class="form-control constr-input" type="text" />
+                    </div>
+                    <div class="col-md-6 col-lg-4 mat-form-field">
+                      <label class="form-label mat-form-label" data-i18n="matFormCategory">Категория</label>
+                      <select id="mat-cat-input" class="form-select constr-select">
+                        <option value="beton"          data-i18n="matCatBeton">Бетон ва қоришмалар</option>
+                        <option value="gisht-tosh"     data-i18n="matCatGisht">Ғишт ва тош</option>
+                        <option value="yogoch-organik" data-i18n="matCatYogoch">Ёғоч ва органика</option>
+                        <option value="izolyatsiya"    data-i18n="matCatIzol">Иссиқлик изоляцияси</option>
+                        <option value="tom-gidro"      data-i18n="matCatTom">Том ва гидроизоляция</option>
+                        <option value="metall-shisha"  data-i18n="matCatMetall">Металл ва шиша</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mat-form-field">
+                      <label class="form-label mat-form-label" data-i18n="matFormMarka">Марка (ихтиёрий)</label>
+                      <input id="mat-marka-input" class="form-control constr-input" type="text" />
+                    </div>
+                    <div class="col-md-6 col-lg-4 mat-form-field">
+                      <label class="form-label mat-form-label" data-i18n="matFormDensity">Зичлик γ, кг/м³</label>
+                      <input id="mat-density-input" class="form-control constr-input" type="number" min="1" step="1" />
+                    </div>
+                    <div class="col-md-6 col-lg-4 mat-form-field">
+                      <label class="form-label mat-form-label" data-i18n="matFormLambdaA">λ (А), Вт/м·°C</label>
+                      <input id="mat-lambdaA-input" class="form-control constr-input" type="number" min="0.001" step="0.001" />
+                    </div>
+                    <div class="col-md-6 col-lg-4 mat-form-field">
+                      <label class="form-label mat-form-label" data-i18n="matFormLambdaB">λ (Б), Вт/м·°C</label>
+                      <input id="mat-lambdaB-input" class="form-control constr-input" type="number" min="0.001" step="0.001" placeholder="—" />
+                      <div class="form-text mat-form-hint" data-i18n="matFormLambdaBHint">Ихтиёрий</div>
+                    </div>
+                  </div>
+                  <div class="constr-form-actions d-flex gap-2">
+                    <button id="btn-save-material" class="btn btn-primary dash-new-btn" data-i18n="matSave">Сақлаш</button>
+                    <button id="btn-cancel-material" class="btn btn-outline-secondary constr-cancel-btn" data-i18n="matCancel">Бекор</button>
+                  </div>
+                </div>
+
+                <!-- Materials table -->
+                <div class="mat-table-wrap">
+                  <table id="mat-table" class="table table-vcenter table-hover mat-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="matColName">Ном</th>
+                        <th data-i18n="matColCategory">Категория</th>
+                        <th data-i18n="matColMarka">Марка</th>
+                        <th data-i18n="matColDensity">Зичлик γ (кг/м³)</th>
+                        <th data-i18n="matColLambdaA">λ (А)</th>
+                        <th data-i18n="matColLambdaB">λ (Б)</th>
+                        <th class="mat-col-actions"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="mat-tbody"></tbody>
+                  </table>
+                  <div id="mat-empty" class="empty hidden">
+                    <div class="empty-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-lg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <circle cx="12" cy="12" r="9"/>
+                        <line x1="9" y1="10" x2="9.01" y2="10"/>
+                        <line x1="15" y1="10" x2="15.01" y2="10"/>
+                        <path d="M9.5 15.25a3.5 3.5 0 0 1 5 0"/>
+                      </svg>
+                    </div>
+                    <p class="empty-title" data-i18n="matEmpty">Материаллар топилмади</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ══ CONSTRUCTIONS TAB ══ -->
+              <div id="constr-tab-panel" class="hidden">
+                <div class="card-body border-bottom d-flex align-items-center justify-content-between">
+                  <h3 class="card-title mb-0 constr-view-title" data-i18n="navConstructions">Конструкциялар</h3>
+                  <button id="btn-new-construction" class="btn btn-primary dash-new-btn" data-i18n="newConstruction">+ Янги конструкция</button>
+                </div>
+
+                <!-- Constructions form -->
+                <div id="constr-form-wrap" class="constr-form card-body border-bottom hidden">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <div class="constr-form-row">
+                        <label class="form-label constr-form-label" data-i18n="constrName">Конструкция номи</label>
+                        <input id="constr-name-input" class="form-control constr-input" type="text" />
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="constr-form-row">
+                        <label class="form-label constr-form-label" data-i18n="constrTarget">Жой</label>
+                        <select id="constr-target-select" class="form-select constr-select">
+                          <option value="wall"    data-i18n="targetWall">Девор</option>
+                          <option value="floor"   data-i18n="targetFloor">Пол</option>
+                          <option value="ceiling" data-i18n="targetCeiling">Шифт</option>
+                          <option value="opening" data-i18n="targetOpening">Ойна-эшик</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Layers section -->
+                  <div id="constr-layers-section">
+                    <div id="constr-layers-list" class="constr-layers-list mb-2"></div>
+                    <button id="btn-add-layer" class="btn btn-outline-primary btn-sm constr-add-layer-btn" data-i18n="addLayerBtn">+ Қатлам</button>
+                  </div>
+
+                  <!-- Rk section (openings) -->
+                  <div id="constr-rk-section" class="hidden mt-2">
+                    <div class="constr-form-row row g-2 align-items-center">
+                      <label class="form-label col-auto constr-form-label mb-0" data-i18n="rkLabel">Rk (m²·°C/Вт)</label>
+                      <div class="col">
+                        <input id="constr-rk-input" class="form-control constr-input" type="number" min="0" step="0.01" value="0.53" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Live ∑R -->
+                  <div class="constr-sumr-preview d-flex align-items-center gap-2 mt-3 pt-3 border-top">
+                    <span class="text-muted" data-i18n="constrSumRLabel">∑R</span>
+                    <span id="constr-sumr-live" class="constr-sumr-value fs-3 fw-bold text-primary">—</span>
+                    <span class="text-muted">m²·°C/Вт</span>
+                  </div>
+
+                  <div class="constr-form-actions d-flex gap-2 mt-3">
+                    <button id="btn-save-construction" class="btn btn-primary dash-new-btn" data-i18n="saveBtn">Сақлаш</button>
+                    <button id="btn-cancel-construction" class="btn btn-outline-secondary constr-cancel-btn">✕</button>
+                  </div>
+                </div>
+
+                <!-- Constructions list -->
+                <div id="constr-list" class="constr-list p-3"></div>
+              </div>
+
+            </div><!-- end .card -->
+          </div><!-- end .container-xl -->
+        </main>
+
+      </div><!-- end .tv-dash-content -->
+    </div><!-- end #dashboard -->
+
+    <!-- ════════════════════════════════════════════════════
+         WORKSPACE (editor) — 3 panel layout
+         TEGMA: muharrir CSS va funktsiyasiga tegma
+    ════════════════════════════════════════════════════ -->
+    <div id="workspace" class="hidden">
+      <!-- Left toolbar -->
+      <aside id="toolbar" aria-label="Toolbar">
+        <div class="panel-label" data-i18n="toolbar">Асбоблар</div>
+        <div class="panel-placeholder">&mdash;</div>
+      </aside>
+
+      <!-- Center canvas / editor -->
+      <main id="editor-area">
+        <div class="panel-label" data-i18n="editor">2D режа — кейинги қадам (S1)</div>
+        <canvas id="editor-canvas" aria-label="2D plan editor (S1)"></canvas>
+      </main>
+
+      <!-- Right properties panel -->
+      <aside id="properties" aria-label="Properties panel">
+        <div class="panel-label" data-i18n="properties">Хоссалар</div>
+        <div class="panel-placeholder">&mdash;</div>
+      </aside>
+    </div>
+
+    <!-- Bottom status bar -->
+    <footer id="statusbar">
+      <span data-i18n="statusTotal">Жами теплопотеря:</span>
+      <span id="status-value">&mdash; Вт</span>
+    </footer>
+  </div>
+
+</body>
+</html>
